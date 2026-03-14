@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <style>
+        body { background: black; color: #ff69b4; font-family: 'Courier New', Courier, monospace; overflow: hidden; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        #matrix { position: fixed; top: 0; left: 0; z-index: -1; }
+        .content-area { text-align: center; display: flex; flex-direction: column; align-items: center; z-index: 10; width: 100%; }
+        
+        /* The Heart Shape */
+        .photo-heart { 
+            width: 280px; 
+            height: 280px; 
+            background-color: #ff69b4; /* Fallback color */
+            background-image: url('https://cdn.discordapp.com/attachments/1482196120716316818/1482209149021454387/1769769093394.jpg?ex=69b61e57&is=69b4ccd7&hm=688abec723224957baec0abcd5aad42082614f648e560546238b805ea1b2066d'); 
+            background-size: cover; 
+            background-position: center;
+            /* Improved Heart Path */
+            clip-path: path('M140 252.35l-16.9-15.4C52.4 172.36 13 136.28 13 92.5 13 56.42 41.22 28 77.3 28c20.3 0 39.8 9.4 52.7 24.3C142.9 37.4 162.4 28 182.7 28 218.78 28 247 56.42 247 92.5c0 43.78-39.4 79.86-110.1 144.54L140 252.35z');
+            margin: 20px auto;
+            display: none; /* Starts hidden */
+        }
+
+        h1 { font-size: 4rem; text-shadow: 0 0 15px #ff69b4; margin: 0; }
+        h2 { font-size: 1.1rem; padding: 15px; line-height: 1.6; display: none; }
+    </style>
+</head>
+<body>
+    <canvas id="matrix"></canvas>
+    
+    <div class="content-area">
+        <h1 id="text-sync">3</h1>
+        <div id="heart" class="photo-heart"></div>
+        <h2 id="final-msg">"Happy Birthday Par Ma. Love you soooo muchh"</h2>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        const letters = "ILOVEYOUPOOKIE";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function draw() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#ff69b4";
+            ctx.font = fontSize + "px arial";
+            drops.forEach((y, i) => {
+                const text = letters[Math.floor(Math.random() * letters.length)];
+                ctx.fillText(text, i * fontSize, y * fontSize);
+                if (y * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            });
+        }
+        setInterval(draw, 33);
+
+        const textElement = document.getElementById('text-sync');
+        const heartElement = document.getElementById('heart');
+        const msgElement = document.getElementById('final-msg');
+        
+        const sequence = ["2", "1", "HAPPY", "BIRTHDAY", "MY", "LOVELY", "MA"]; 
+        let step = 0;
+
+        const interval = setInterval(() => {
+            if (step < sequence.length) {
+                textElement.innerText = sequence[step];
+                step++;
+            } else {
+                clearInterval(interval);
+                textElement.style.display = 'none'; // Hide countdown
+                heartElement.style.display = 'block'; // Show Heart
+                msgElement.style.display = 'block'; // Show Message
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
